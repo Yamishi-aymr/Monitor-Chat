@@ -1,46 +1,40 @@
-# PC35 · Monitor IA
+# Instituto Tecnológico de Pachuca
 
-Aplicación web pública de demostración para visualizar métricas, conversaciones y mensajes de `plataforma_conversacional`, con actualización mediante API Gateway WebSocket.
+## Ingeniería en tecnologías de la Información y Comunicaciones
 
-## 1. Configuración obligatoria
+### Inteligencia Artificial
 
-Edita `js/config.js`:
+Profesor: **Víctor Manuel Pinedo Fernández**
 
-- `HTTP_API_BASE_URL`: pega la **Invoke URL** de tu API Gateway HTTP. Debe ser la base, sin `/monitor` al final.
-- `WS_URL`: ya contiene el endpoint WebSocket y stage `prod` que se compartió para esta práctica. Si cambiaste la API/stage, actualízalo.
+Autor: **Alicia Yamileth Mariano Reséndiz**
 
-Ejemplo de formato de HTTP API (solo ejemplo, no copiar literalmente):
+Fecha: **30/11/2026**
 
-`https://xxxxxxxx.execute-api.us-east-1.amazonaws.com`
+# VR-Monitor | Monitor de Interacción Virtual
 
-El Monitor llama únicamente rutas públicas de lectura DEMO:
-- `GET /monitor/stats`
-- `GET /monitor/topics`
-- `GET /monitor/conversations`
-- `GET /monitor/conversations/{id}/messages`
+Dashboard web para la supervisión y visualización de la actividad de la plataforma Interacción Virtual. Permite consultar información de las conversaciones y monitorear eventos en tiempo real mediante WebSockets.
 
-No añade `X-Lab-Key`, contraseña MySQL ni credenciales privadas en el navegador.
+## Características
 
-## 2. Ejecutar localmente
+- Visualización de información y actividad registrada.
+- Actualización de datos mediante WebSockets.
+- Supervisión de eventos en tiempo real.
+- Interfaz web adaptable.
+- Comunicación con el backend y la base de datos.
 
-1. Descomprime el ZIP.
-2. Abre la carpeta `pc35-monitor` en Visual Studio Code.
-3. Abre `index.html` con Live Server.
-4. Configura CORS de la HTTP API para permitir el origen local (por ejemplo `http://127.0.0.1:5500`) y el origen final de GitHub Pages.
-5. Revisa la consola del navegador si la API o WebSocket no conectan.
+## Tecnologías
 
-## 3. Publicar en GitHub Pages
+- HTML5
+- CSS3
+- JavaScript
+- WebSockets
+- AWS
+- MySQL
 
-Sube el contenido de esta carpeta a un repositorio público y activa GitHub Pages desde la rama/carpeta que uses. La URL de Pages debe añadirse a CORS de la HTTP API.
+## Arquitectura
 
-## 4. Comportamiento
+El monitor recibe información del backend mediante una conexión WebSocket, permitiendo visualizar los cambios y eventos generados por la plataforma.
 
-- Consulta métricas y temas al iniciar.
-- Lista conversaciones con filtros por tema y fechas, paginación.
-- Permite abrir una conversación y leer sus mensajes.
-- Abre WebSocket, muestra el estado y reintenta la conexión al desconectarse.
-- Al recibir un evento, vuelve a consultar REST para sincronizar datos persistidos.
+## Publicación
 
-## 5. Importante
-
-El Monitor es público y muestra exclusivamente datos ficticios compartidos. No usar información privada. La ausencia temporal de clientes WebSocket no debe impedir que el Chat guarde y reciba respuestas: el Monitor también recupera el estado mediante REST.
+Aplicación web desplegada mediante GitHub Pages.
